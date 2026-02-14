@@ -1,0 +1,307 @@
+{
+  "common": {
+    "language": "Language",
+    "english": "English",
+    "french": "Français",
+    "arabic": "العربية",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success"
+  },
+  "navigation": {
+    "home": "Home",
+    "marketplace": "Marketplace",
+    "myListings": "My Listings",
+    "logout": "Logout",
+    "login": "Login",
+    "signup": "Sign Up"
+  },
+  "home": {
+    "title": "Welcome to Vendo",
+    "subtitle": "The Tunisian Digital Asset Marketplace",
+    "tagline": "Buy and sell digital assets securely",
+    "hero": {
+      "title": "Secure Digital Asset Marketplace",
+      "subtitle": "Buy and sell social media accounts, YouTube channels, and digital assets with confidence",
+      "cta": "Get Started",
+      "learnMore": "Learn More"
+    },
+    "features": {
+      "title": "Why Choose Vendo?",
+      "subtitle": "Experience the most secure digital asset marketplace in Tunisia",
+      "security": "Military-Grade Security",
+      "securityDesc": "AES-256 encryption for all sensitive data",
+      "fastTrade": "Fast Trading",
+      "fastTradeDesc": "Buy and sell instantly with our streamlined platform",
+      "community": "Trusted Community",
+      "communityDesc": "Verified sellers and secure transactions",
+      "analytics": "Transparent Analytics",
+      "analyticsDesc": "Real-time metrics and performance data",
+      "privacy": "Your Privacy Matters",
+      "privacyDesc": "INPDP & GDPR compliant",
+      "verification": "Verified Sellers",
+      "verificationDesc": "All accounts verified and fully audited"
+    },
+    "security": {
+      "title": "Security at Every Step",
+      "subtitle": "Your data is protected with military-grade encryption",
+      "inpdp": "INPDP Certified",
+      "inpdpDesc": "Fully compliant with Tunisian data protection standards",
+      "pciDss": "PCI-DSS Level 3",
+      "pciDssDesc": "Industry standard payment card security certification",
+      "aes256": "AES-256 Encryption",
+      "aes256Desc": "Military-grade encryption for all sensitive data",
+      "gdpr": "GDPR Ready",
+      "gdprDesc": "Full compliance with EU data protection regulations"
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Join thousands of users buying and selling digital assets safely",
+      "button": "Create Your Account"
+    },
+    "footer": {
+      "copyright": "Copyright",
+      "product": "Product",
+      "company": "Company",
+      "legal": "Legal",
+      "social": "Social"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to your Vendo account",
+      "email": "Email Address",
+      "emailPlaceholder": "name@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "button": "Sign In",
+      "noAccount": "Don't have an account?",
+      "signup": "Create one",
+      "error": "Invalid email or password"
+    },
+    "signup": {
+      "title": "Create Your Account",
+      "subtitle": "Join Vendo and start trading",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email Address",
+      "emailPlaceholder": "name@example.com",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+216 XX XXX XXX",
+      "password": "Password",
+      "passwordPlaceholder": "Create a strong password",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "terms": "I agree to the",
+      "termsLink": "Terms of Service",
+      "and": "and",
+      "privacyLink": "Privacy Policy",
+      "button": "Create Account",
+      "haveAccount": "Already have an account?",
+      "login": "Sign in",
+      "passwordMismatch": "Passwords do not match",
+      "emailInvalid": "Please enter a valid email",
+      "passwordWeak": "Password must be at least 8 characters"
+    }
+  },
+  "marketplace": {
+    "title": "Marketplace",
+    "search": "Search by title or niche...",
+    "filters": {
+      "platform": "Platform",
+      "type": "Listing Type",
+      "allPlatforms": "All Platforms",
+      "allTypes": "All Types",
+      "fixedPrice": "Fixed Price",
+      "auction": "Auction"
+    },
+    "listings": "listings found",
+    "noListings": "No listings found",
+    "stats": {
+      "followers": "Followers",
+      "monthlyViews": "Monthly Views",
+      "monthlyEarnings": "Monthly Earnings",
+      "fixedPrice": "Fixed Price",
+      "currentBid": "Current Bid",
+      "bids": "bids"
+    },
+    "buttons": {
+      "viewDetails": "View Details",
+      "addToWishlist": "Add to Wishlist",
+      "removeFromWishlist": "Remove from Wishlist"
+    }
+  },
+  "listing": {
+    "details": "Listing Details",
+    "overview": "Overview",
+    "analytics": "Analytics",
+    "verification": "Verification",
+    "accountMetrics": "Account Metrics",
+    "monthlyStats": "Monthly Statistics",
+    "views": "Views",
+    "avgViewsPerVideo": "Average Views per Video",
+    "engagement": "Engagement Rate",
+    "avgLikes": "Average Likes per Video",
+    "avgComments": "Average Comments per Video",
+    "growth": "Growth Metrics",
+    "monthlyGrowth": "Monthly Growth Rate",
+    "estimatedRevenue": "Estimated Monthly Revenue",
+    "niche": "Niche",
+    "platform": "Platform",
+    "verified": "Verified",
+    "notVerified": "Not Verified",
+    "verificationDetails": "Verification Details",
+    "authorityCertified": "Authority Certified",
+    "buyNow": "Buy Now",
+    "placeBid": "Place Bid",
+    "auctionInfo": "Auction Information",
+    "auctionEnds": "Auction Ends",
+    "startingBid": "Starting Bid",
+    "highestBid": "Highest Bid",
+    "bidCount": "Number of Bids"
+  },
+  "create": {
+    "title": "Create a Listing",
+    "stepOne": {
+      "title": "Select Platform",
+      "subtitle": "Which platform are you selling?",
+      "youtube": "YouTube Channel",
+      "youtubeDesc": "Monetized channel with subscribers",
+      "tiktok": "TikTok Account",
+      "tiktokDesc": "Followers with engagement",
+      "instagram": "Instagram Account",
+      "instagramDesc": "Followers in your niche",
+      "meta": "Meta Business Account",
+      "metaDesc": "Facebook and Instagram combined"
+    },
+    "stepTwo": {
+      "title": "Account Details",
+      "subtitle": "Tell us about the account",
+      "accountName": "Account Name/Title",
+      "description": "Description",
+      "niche": "Niche",
+      "language": "Primary Language"
+    },
+    "stepThree": {
+      "title": "Account Metrics",
+      "subtitle": "Provide account statistics",
+      "subscribers": "Number of Subscribers/Followers",
+      "monthlyViews": "Monthly Views",
+      "monthlyEarnings": "Estimated Monthly Earnings",
+      "engagement": "Engagement Rate (%)"
+    },
+    "stepFour": {
+      "title": "Pricing & Sale Type",
+      "subtitle": "Set how you want to sell",
+      "saleType": "Sale Type",
+      "fixedPrice": "Fixed Price",
+      "fixedPriceDesc": "Set a fixed price for immediate purchase",
+      "auction": "Auction",
+      "auctionDesc": "Let buyers bid on your account",
+      "askingPrice": "Asking Price (DT)",
+      "startingBid": "Starting Bid (DT)",
+      "reservePrice": "Reserve Price (DT)",
+      "minimumBidIncrement": "Minimum Bid Increment (DT)",
+      "auctionDuration": "Auction Duration (days)",
+      "verification": "Verification Methods",
+      "bioCode": "Bio Code Verification",
+      "bioCodeDesc": "Buyers verify via Instagram/TikTok bio code"
+    },
+    "button": "Create Listing",
+    "success": "Listing created successfully!",
+    "errors": {
+      "selectPlatform": "Please select a platform",
+      "fillName": "Please enter an account name",
+      "fillNiche": "Please select a niche",
+      "fillSubscribers": "Please enter subscriber count",
+      "fillViews": "Please enter monthly views",
+      "fillEarnings": "Please enter monthly earnings",
+      "fillPrice": "Please enter a valid price",
+      "selectSaleType": "Please select a sale type",
+      "invalidPrice": "Price must be greater than 0",
+      "invalidStartingBid": "Starting bid must be greater than 0",
+      "invalidMinBid": "Minimum bid increment must be at least 1 DT"
+    }
+  },
+  "myListings": {
+    "title": "My Listings",
+    "active": "Active",
+    "pending": "Pending Approval",
+    "sold": "Sold",
+    "stats": {
+      "activeListings": "Active Listings",
+      "views": "Views",
+      "inquiries": "Inquiries",
+      "purchases": "Purchases"
+    },
+    "table": {
+      "account": "Account",
+      "platform": "Platform",
+      "price": "Price",
+      "status": "Status",
+      "actions": "Actions",
+      "views": "Views",
+      "type": "Type"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "view": "View"
+    },
+    "empty": "No listings yet. Create your first listing!",
+    "purchases": {
+      "title": "My Purchases",
+      "account": "Account",
+      "seller": "Seller",
+      "price": "Price",
+      "status": "Status",
+      "date": "Purchase Date",
+      "empty": "No purchases yet"
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "orderSummary": "Order Summary",
+    "account": "Account",
+    "platform": "Platform",
+    "type": "Type",
+    "price": "Price",
+    "total": "Total",
+    "paymentMethod": "Payment Method",
+    "selectMethod": "Select a payment method",
+    "clictopay": "Clictopay",
+    "clictopayDesc": "Visa/MasterCard",
+    "flouci": "Flouci",
+    "flouciDesc": "Mobile Wallet",
+    "manual": "Manual Payment",
+    "manualDesc": "Bank Transfer / USSD",
+    "cardNumber": "Card Number",
+    "cardExpiry": "MM/YY",
+    "cardCVC": "CVC",
+    "cardHolder": "Card Holder Name",
+    "phoneNumber": "Phone Number",
+    "ussdCode": "USSD Code",
+    "bankName": "Bank Name",
+    "accountNumber": "Account Number",
+    "terms": "I agree to the Terms of Service and understand the risks involved in digital asset transactions",
+    "button": "Complete Purchase",
+    "placeBid": "Place Bid",
+    "bidAmount": "Your Bid Amount",
+    "minimumBid": "Minimum Bid",
+    "auctionEnds": "Auction Ends",
+    "currentBid": "Current Bid",
+    "confirmBid": "Confirm Your Bid",
+    "success": "Payment processed successfully!",
+    "orderId": "Order ID",
+    "errors": {
+      "selectPayment": "Please select a payment method",
+      "fillAllFields": "Please fill all required fields",
+      "invalidCard": "Please enter a valid card number",
+      "agreeTerms": "Please agree to the terms and conditions",
+      "bidTooLow": "Your bid must be higher than the current bid"
+    }
+  }
+}

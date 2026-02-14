@@ -1,0 +1,307 @@
+{
+  "common": {
+    "language": "اللغة",
+    "english": "English",
+    "french": "Français",
+    "arabic": "العربية",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجاح"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "marketplace": "السوق",
+    "myListings": "إعلاناتي",
+    "logout": "تسجيل الخروج",
+    "login": "دخول",
+    "signup": "تسجيل"
+  },
+  "home": {
+    "title": "مرحبا بك في فندو",
+    "subtitle": "سوق الأصول الرقمية التونسية",
+    "tagline": "اشتري وبع الأصول الرقمية بأمان",
+    "hero": {
+      "title": "سوق الأصول الرقمية الآمن",
+      "subtitle": "اشتري وبع حسابات وسائل التواصل الاجتماعي وقنوات يوتيوب والأصول الرقمية بثقة",
+      "cta": "ابدأ الآن",
+      "learnMore": "تعرف على المزيد"
+    },
+    "features": {
+      "title": "لماذا تختار فندو؟",
+      "subtitle": "تجربة سوق الأصول الرقمية الأكثر أماناً في تونس",
+      "security": "أمان من المستوى العسكري",
+      "securityDesc": "تشفير AES-256 لجميع البيانات الحساسة",
+      "fastTrade": "التداول السريع",
+      "fastTradeDesc": "اشتري وبع فوراً على منصتنا المبسطة",
+      "community": "مجتمع موثوق",
+      "communityDesc": "بائعون مدققون وعمليات آمنة",
+      "analytics": "تحليلات شفافة",
+      "analyticsDesc": "بيانات الأداء في الوقت الفعلي",
+      "privacy": "خصوصيتك مهمة لنا",
+      "privacyDesc": "متوافق مع INPDP و GDPR",
+      "verification": "بائعون مدققون",
+      "verificationDesc": "جميع الحسابات مدققة وتم فحصها بشكل كامل"
+    },
+    "security": {
+      "title": "الأمان في كل خطوة",
+      "subtitle": "يتم حماية بياناتك بتشفير من المستوى العسكري",
+      "inpdp": "معتمد من INPDP",
+      "inpdpDesc": "متوافق تماماً مع معايير حماية البيانات التونسية",
+      "pciDss": "PCI-DSS المستوى 3",
+      "pciDssDesc": "شهادة أمان بطاقات الدفع بمعايير الصناعة",
+      "aes256": "تشفير AES-256",
+      "aes256Desc": "تشفير من المستوى العسكري لجميع البيانات الحساسة",
+      "gdpr": "جاهز للائحة GDPR",
+      "gdprDesc": "الامتثال الكامل للوائح حماية البيانات الأوروبية"
+    },
+    "cta": {
+      "title": "هل أنت مستعد للبدء؟",
+      "subtitle": "انضم إلى آلاف المستخدمين الذين يشترون ويبيعون الأصول الرقمية بأمان",
+      "button": "إنشاء حسابك"
+    },
+    "footer": {
+      "copyright": "حقوق النشر",
+      "product": "المنتج",
+      "company": "الشركة",
+      "legal": "قانوني",
+      "social": "التواصل الاجتماعي"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "أهلا وسهلا",
+      "subtitle": "قم بتسجيل الدخول إلى حساب فندو الخاص بك",
+      "email": "عنوان البريد الإلكتروني",
+      "emailPlaceholder": "name@example.com",
+      "password": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة المرور الخاصة بك",
+      "remember": "تذكرني",
+      "forgot": "هل نسيت كلمة المرور؟",
+      "button": "دخول",
+      "noAccount": "ليس لديك حساب؟",
+      "signup": "أنشئ واحدا",
+      "error": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+    },
+    "signup": {
+      "title": "إنشاء حسابك",
+      "subtitle": "انضم إلى فندو وابدأ التداول",
+      "fullName": "الاسم الكامل",
+      "fullNamePlaceholder": "اسمك الكامل",
+      "email": "عنوان البريد الإلكتروني",
+      "emailPlaceholder": "name@example.com",
+      "phone": "رقم الهاتف",
+      "phonePlaceholder": "+216 XX XXX XXX",
+      "password": "كلمة المرور",
+      "passwordPlaceholder": "أنشئ كلمة مرور قوية",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور الخاصة بك",
+      "terms": "أوافق على",
+      "termsLink": "شروط الخدمة",
+      "and": "و",
+      "privacyLink": "سياسة الخصوصية",
+      "button": "إنشاء حساب",
+      "haveAccount": "هل لديك حساب بالفعل؟",
+      "login": "دخول",
+      "passwordMismatch": "كلمات المرور غير متطابقة",
+      "emailInvalid": "يرجى إدخال عنوان بريد إلكتروني صحيح",
+      "passwordWeak": "يجب أن تتضمن كلمة المرور 8 أحرف على الأقل"
+    }
+  },
+  "marketplace": {
+    "title": "السوق",
+    "search": "ابحث حسب العنوان أو التخصص...",
+    "filters": {
+      "platform": "المنصة",
+      "type": "نوع الإعلان",
+      "allPlatforms": "جميع المنصات",
+      "allTypes": "جميع الأنواع",
+      "fixedPrice": "السعر الثابت",
+      "auction": "مزاد"
+    },
+    "listings": "إعلانات وجدت",
+    "noListings": "لم يتم العثور على إعلانات",
+    "stats": {
+      "followers": "المتابعون",
+      "monthlyViews": "المشاهدات الشهرية",
+      "monthlyEarnings": "الأرباح الشهرية المقدرة",
+      "fixedPrice": "السعر الثابت",
+      "currentBid": "أعلى عرض",
+      "bids": "عروض"
+    },
+    "buttons": {
+      "viewDetails": "عرض التفاصيل",
+      "addToWishlist": "إضافة إلى المفضلة",
+      "removeFromWishlist": "إزالة من المفضلة"
+    }
+  },
+  "listing": {
+    "details": "تفاصيل الإعلان",
+    "overview": "نظرة عامة",
+    "analytics": "التحليلات",
+    "verification": "التحقق",
+    "accountMetrics": "مقاييس الحساب",
+    "monthlyStats": "الإحصائيات الشهرية",
+    "views": "المشاهدات",
+    "avgViewsPerVideo": "متوسط ​​المشاهدات لكل فيديو",
+    "engagement": "معدل الانخراط",
+    "avgLikes": "متوسط ​​الإعجابات لكل فيديو",
+    "avgComments": "متوسط ​​التعليقات لكل فيديو",
+    "growth": "مقاييس النمو",
+    "monthlyGrowth": "معدل النمو الشهري",
+    "estimatedRevenue": "الإيرادات الشهرية المقدرة",
+    "niche": "التخصص",
+    "platform": "المنصة",
+    "verified": "موثق",
+    "notVerified": "غير موثق",
+    "verificationDetails": "تفاصيل التحقق",
+    "authorityCertified": "معتمد من السلطة",
+    "buyNow": "شراء الآن",
+    "placeBid": "ضع عرضك",
+    "auctionInfo": "معلومات المزاد",
+    "auctionEnds": "ينتهي المزاد",
+    "startingBid": "السعر الافتتاحي",
+    "highestBid": "أعلى عرض",
+    "bidCount": "عدد العروض"
+  },
+  "create": {
+    "title": "إنشاء إعلان",
+    "stepOne": {
+      "title": "اختر المنصة",
+      "subtitle": "أي منصة تبيع؟",
+      "youtube": "قناة يوتيوب",
+      "youtubeDesc": "قناة مُحسبة مع المشتركين",
+      "tiktok": "حساب TikTok",
+      "tiktokDesc": "متابعون مع الانخراط",
+      "instagram": "حساب Instagram",
+      "instagramDesc": "متابعون في تخصصك",
+      "meta": "حساب Meta للأعمال",
+      "metaDesc": "Facebook و Instagram مدمجان"
+    },
+    "stepTwo": {
+      "title": "تفاصيل الحساب",
+      "subtitle": "أخبرنا عن الحساب",
+      "accountName": "اسم/عنوان الحساب",
+      "description": "الوصف",
+      "niche": "التخصص",
+      "language": "اللغة الأساسية"
+    },
+    "stepThree": {
+      "title": "مقاييس الحساب",
+      "subtitle": "قدم إحصائيات الحساب",
+      "subscribers": "عدد المشتركين/المتابعين",
+      "monthlyViews": "المشاهدات الشهرية",
+      "monthlyEarnings": "الأرباح الشهرية المقدرة",
+      "engagement": "معدل الانخراط (%)"
+    },
+    "stepFour": {
+      "title": "السعر ونوع البيع",
+      "subtitle": "حدد كيفية بيعك",
+      "saleType": "نوع البيع",
+      "fixedPrice": "السعر الثابت",
+      "fixedPriceDesc": "حدد سعرا ثابتا للشراء الفوري",
+      "auction": "مزاد",
+      "auctionDesc": "دع المشترين يعرضون على حسابك",
+      "askingPrice": "السعر المطلوب (دينار)",
+      "startingBid": "السعر الافتتاحي (دينار)",
+      "reservePrice": "السعر المحجوز (دينار)",
+      "minimumBidIncrement": "الحد الأدنى للعرض (دينار)",
+      "auctionDuration": "مدة المزاد (أيام)",
+      "verification": "طرق التحقق",
+      "bioCode": "التحقق من رمز البيو",
+      "bioCodeDesc": "يتحقق المشترون عبر رمز بيو Instagram/TikTok"
+    },
+    "button": "إنشاء إعلان",
+    "success": "تم إنشاء الإعلان بنجاح!",
+    "errors": {
+      "selectPlatform": "يرجى تحديد منصة",
+      "fillName": "يرجى إدخال اسم الحساب",
+      "fillNiche": "يرجى تحديد التخصص",
+      "fillSubscribers": "يرجى إدخال عدد المشتركين",
+      "fillViews": "يرجى إدخال المشاهدات الشهرية",
+      "fillEarnings": "يرجى إدخال الأرباح الشهرية",
+      "fillPrice": "يرجى إدخال سعر صحيح",
+      "selectSaleType": "يرجى تحديد نوع البيع",
+      "invalidPrice": "يجب أن يكون السعر أكبر من 0",
+      "invalidStartingBid": "يجب أن يكون السعر الافتتاحي أكبر من 0",
+      "invalidMinBid": "يجب أن يكون الحد الأدنى للعرض 1 دينار على الأقل"
+    }
+  },
+  "myListings": {
+    "title": "إعلاناتي",
+    "active": "نشط",
+    "pending": "قيد المراجعة",
+    "sold": "مباع",
+    "stats": {
+      "activeListings": "الإعلانات النشطة",
+      "views": "المشاهدات",
+      "inquiries": "الاستفسارات",
+      "purchases": "المشتريات"
+    },
+    "table": {
+      "account": "الحساب",
+      "platform": "المنصة",
+      "price": "السعر",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "views": "المشاهدات",
+      "type": "النوع"
+    },
+    "actions": {
+      "edit": "تحرير",
+      "delete": "حذف",
+      "view": "عرض"
+    },
+    "empty": "لا توجد إعلانات حتى الآن. أنشئ إعلانك الأول!",
+    "purchases": {
+      "title": "مشترياتي",
+      "account": "الحساب",
+      "seller": "البائع",
+      "price": "السعر",
+      "status": "الحالة",
+      "date": "تاريخ الشراء",
+      "empty": "لا توجد مشتريات حتى الآن"
+    }
+  },
+  "checkout": {
+    "title": "الدفع",
+    "orderSummary": "ملخص الطلب",
+    "account": "الحساب",
+    "platform": "المنصة",
+    "type": "النوع",
+    "price": "السعر",
+    "total": "الإجمالي",
+    "paymentMethod": "طريقة الدفع",
+    "selectMethod": "اختر طريقة دفع",
+    "clictopay": "Clictopay",
+    "clictopayDesc": "Visa/MasterCard",
+    "flouci": "Flouci",
+    "flouciDesc": "محفظة الهاتف المحمول",
+    "manual": "دفع يدوي",
+    "manualDesc": "تحويل بنكي / USSD",
+    "cardNumber": "رقم البطاقة",
+    "cardExpiry": "ش/س",
+    "cardCVC": "CVC",
+    "cardHolder": "اسم حامل البطاقة",
+    "phoneNumber": "رقم الهاتف",
+    "ussdCode": "رمز USSD",
+    "bankName": "اسم البنك",
+    "accountNumber": "رقم الحساب",
+    "terms": "أوافق على شروط الخدمة وأفهم المخاطر المرتبطة بمعاملات الأصول الرقمية",
+    "button": "إتمام الشراء",
+    "placeBid": "ضع عرضك",
+    "bidAmount": "مبلغ عرضك",
+    "minimumBid": "الحد الأدنى للعرض",
+    "auctionEnds": "ينتهي المزاد",
+    "currentBid": "أعلى عرض",
+    "confirmBid": "أكد عرضك",
+    "success": "تم معالجة الدفع بنجاح!",
+    "orderId": "رقم الطلب",
+    "errors": {
+      "selectPayment": "يرجى تحديد طريقة دفع",
+      "fillAllFields": "يرجى ملء جميع الحقول المطلوبة",
+      "invalidCard": "يرجى إدخال رقم بطاقة صحيح",
+      "agreeTerms": "يرجى الموافقة على الشروط والأحكام",
+      "bidTooLow": "يجب أن يكون عرضك أعلى من العرض الحالي"
+    }
+  }
+}

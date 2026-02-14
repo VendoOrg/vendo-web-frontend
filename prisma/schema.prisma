@@ -1,0 +1,637 @@
+// ==========================================
+// VENDO MVP - Dual Database Prisma Schema
+// Marketplace Database (Primary)
+// ==========================================
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_MARKETPLACE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/marketplace"
+}
+
+// ==========================================
+// ENUM DEFINITIONS
+// ==========================================
+
+enum UserRole {
+  BUYER
+  SELLER
+  ADMIN
+  MODERATOR
+  SUPPORT_AGENT
+}
+
+enum ListingStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  ACTIVE
+  SOLD
+  SUSPENDED
+  DELISTED
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAYMENT_CONFIRMED
+  AWAITING_TRANSFER
+  TRANSFER_IN_PROGRESS
+  COMPLETED
+  DISPUTED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CLICTOPAY_CARD
+  FLOUCI_WALLET
+  MANUAL_USSD
+  MANUAL_BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  AUTHORIZED
+  CAPTURED
+  COMPLETED
+  FAILED
+  REFUNDED
+  WEBHOOK_RECEIVED
+  WEBHOOK_FAILED
+}
+
+enum TransactionType {
+  DEBIT
+  CREDIT
+  REFUND
+  REVERSAL
+  FEE
+}
+
+enum DisputeStatus {
+  OPENED
+  INVESTIGATING
+  EVIDENCE_GATHERED
+  AWAITING_SELLER_RESPONSE
+  RESOLVED
+  ESCALATED
+  CLOSED
+}
+
+enum DisputeResolution {
+  BUYER_WIN
+  SELLER_WIN
+  MUTUAL_AGREEMENT
+  REFUNDED
+  NO_RESOLUTION
+}
+
+enum VerificationMethod {
+  BIO_CODE_HANDSHAKE
+  DOCUMENT_UPLOAD
+  GOVERNMENT_ID
+  PASSPORT_VERIFICATION
+  MANUAL_REVIEW
+}
+
+enum VerificationStatus {
+  PENDING
+  IN_REVIEW
+  VERIFIED
+  REJECTED
+  EXPIRED
+}
+
+enum SocialPlatform {
+  YOUTUBE
+  TIKTOK
+  INSTAGRAM
+  FACEBOOK
+  TWITCH
+}
+
+// ==========================================
+// USER MANAGEMENT SCHEMA
+// ==========================================
+
+model User {
+  id                    String   @id @default(cuid())
+  email                 String   @unique
+  username              String   @unique
+  passwordHash          String
+  
+  // User Profile
+  firstName             String?
+  lastName              String?
+  phoneNumber           String?
+  profilePicture        String?
+  biography             String?
+  
+  // User Settings
+  role                  UserRole @default(BUYER)
+  isEmailVerified       Boolean  @default(false)
+  isPhoneVerified       Boolean  @default(false)
+  isBioVerified         Boolean  @default(false)
+  isKycVerified         Boolean  @default(false)
+  
+  // Account Status
+  isActive              Boolean  @default(true)
+  isSuspended           Boolean  @default(false)
+  suspensionReason      String?
+  suspendedAt           DateTime?
+  
+  // Relationships
+  listings              Listing[]
+  orders                Order[] @relation("BuyerOrders")
+  sellerOrders          Order[] @relation("SellerOrders")
+  payments              Payment[]
+  walletTransactions    WalletTransaction[]
+  ratings               Rating[] @relation("RatingAuthor")
+  ratingsReceived       Rating[] @relation("RatingRecipient")
+  disputes              Dispute[] @relation("DisputeInitiator")
+  disputesAsResponder   Dispute[] @relation("DisputeResponder")
+  verifications         Verification[]
+  auditLogs             AuditLog[]
+  socialAccounts        SocialAccount[]
+  wallet                Wallet?
+  kycDocuments          KycDocument[]
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  lastLoginAt           DateTime?
+  lastActivityAt        DateTime?
+  
+  @@index([email])
+  @@index([username])
+  @@index([role])
+  @@index([isActive])
+}
+
+model Wallet {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Wallet Balance
+  balanceTND            Decimal  @default(0) @db.Decimal(18, 2)
+  balanceLocked         Decimal  @default(0) @db.Decimal(18, 2)
+  totalDebited          Decimal  @default(0) @db.Decimal(18, 2)
+  totalCredited         Decimal  @default(0) @db.Decimal(18, 2)
+  
+  // Transaction History
+  transactions          WalletTransaction[]
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@index([userId])
+}
+
+model WalletTransaction {
+  id                    String   @id @default(cuid())
+  walletId              String
+  wallet                Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  userId                String
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Transaction Details
+  type                  TransactionType
+  amount                Decimal  @db.Decimal(18, 2)
+  description           String
+  reference             String?  @unique
+  
+  // Related Order/Payment
+  orderId               String?
+  paymentId             String?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  
+  @@index([userId])
+  @@index([walletId])
+  @@index([type])
+}
+
+// ==========================================
+// SOCIAL ACCOUNT MARKETPLACE SCHEMA
+// ==========================================
+
+model SocialAccount {
+  id                    String   @id @default(cuid())
+  sellerId              String
+  seller                User     @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  
+  // Account Details
+  platform              SocialPlatform
+  username              String
+  accountUrl            String
+  followerCount         Int
+  engagementRate        Float?
+  
+  // Verification
+  verificationCode      String?  @unique
+  verificationMethod    VerificationMethod @default(BIO_CODE_HANDSHAKE)
+  verificationStatus    VerificationStatus  @default(PENDING)
+  verificationProof     String?  // Bio code screenshot or document URL
+  verifiedAt            DateTime?
+  verificationDetails   Json?
+  
+  // Account Credentials (Encrypted in production)
+  credentialsEncrypted  String   // AES-256 encrypted
+  twoFactorEnabled      Boolean  @default(false)
+  
+  // Listing
+  listing               Listing?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@unique([platform, username])
+  @@index([sellerId])
+  @@index([verificationStatus])
+}
+
+model Listing {
+  id                    String   @id @default(cuid())
+  sellerId              String
+  seller                User     @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  socialAccountId       String   @unique
+  socialAccount         SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+  
+  // Listing Details
+  title                 String
+  description           String
+  price                 Decimal  @db.Decimal(18, 2)
+  currency              String   @default("TND")
+  status                ListingStatus @default(PENDING_REVIEW)
+  
+  // Account Transfer Details
+  transferMethod        String   // Email, Phone, Direct Credential
+  transferDetails       String   // Encrypted transfer credentials
+  estimatedTransferTime String?  // "Immediate", "24 hours", etc.
+  
+  // Engagement Metrics
+  views                 Int      @default(0)
+  favorites             Int      @default(0)
+  
+  // Moderation
+  reviewedBy            String?
+  reviewedAt            DateTime?
+  rejectionReason       String?
+  
+  // Relationships
+  orders                Order[]
+  favorites             FavoriteListing[]
+  ratings               Rating[]
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  expiresAt             DateTime?
+  
+  @@index([sellerId])
+  @@index([status])
+  @@index([socialAccountId])
+}
+
+model FavoriteListing {
+  id                    String   @id @default(cuid())
+  userId                String
+  listingId             String
+  listing               Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  
+  createdAt             DateTime  @default(now())
+  
+  @@unique([userId, listingId])
+  @@index([userId])
+}
+
+// ==========================================
+// ORDER & PAYMENT SCHEMA
+// ==========================================
+
+model Order {
+  id                    String   @id @default(cuid())
+  orderNumber           String   @unique @default(cuid())
+  
+  // Buyer & Seller
+  buyerId               String
+  buyer                 User     @relation("BuyerOrders", fields: [buyerId], references: [id], onDelete: Cascade)
+  sellerId              String
+  seller                User     @relation("SellerOrders", fields: [sellerId], references: [id], onDelete: Cascade)
+  
+  // Listing
+  listingId             String
+  listing               Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  
+  // Order Details
+  amount                Decimal  @db.Decimal(18, 2)
+  currency              String   @default("TND")
+  status                OrderStatus @default(PENDING_PAYMENT)
+  
+  // Payment
+  payment               Payment?
+  paymentMethod         PaymentMethod?
+  
+  // Account Transfer
+  transferStatus        String?  @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
+  transferInitiatedAt   DateTime?
+  transferCompletedAt   DateTime?
+  
+  // Dispute
+  dispute               Dispute?
+  
+  // Relationships
+  walletTransactions    WalletTransaction[]
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  completedAt           DateTime?
+  
+  @@index([buyerId])
+  @@index([sellerId])
+  @@index([listingId])
+  @@index([status])
+}
+
+model Payment {
+  id                    String   @id @default(cuid())
+  paymentId             String   @unique @default(cuid())
+  
+  // User
+  userId                String
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Order
+  orderId               String   @unique
+  order                 Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  
+  // Payment Details
+  amount                Decimal  @db.Decimal(18, 2)
+  currency              String   @default("TND")
+  method                PaymentMethod
+  status                PaymentStatus @default(PENDING)
+  
+  // Gateway References
+  clictopayTransactionId String?
+  flouciTransactionId   String?
+  manualReference       String?  // For USSD/Manual payments
+  
+  // Payment Metadata
+  cardLast4             String?  // Clictopay only
+  cardNetwork           String?  // Visa, MasterCard
+  walletId              String?  // Flouci only
+  
+  // Webhook Data
+  webhookReceived       Boolean  @default(false)
+  webhookPayload        Json?
+  webhookReceivedAt     DateTime?
+  webhookRetries        Int      @default(0)
+  
+  // Manual Verification (for USSD)
+  verifiedBy            String?
+  verifiedAt            DateTime?
+  verificationNotes     String?
+  
+  // Reconciliation
+  reconciled            Boolean  @default(false)
+  reconciledAt          DateTime?
+  
+  // Error Handling
+  errorCode             String?
+  errorMessage          String?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  expiresAt             DateTime?
+  
+  @@index([userId])
+  @@index([orderId])
+  @@index([status])
+  @@index([method])
+}
+
+// ==========================================
+// RATINGS & REVIEWS SCHEMA
+// ==========================================
+
+model Rating {
+  id                    String   @id @default(cuid())
+  
+  // Author & Recipient
+  authorId              String
+  author                User     @relation("RatingAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  recipientId           String
+  recipient             User     @relation("RatingRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  
+  // Listing
+  listingId             String
+  listing               Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  
+  // Review Details
+  score                 Int      // 1-5
+  comment               String?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@unique([authorId, listingId])
+  @@index([recipientId])
+  @@index([listingId])
+}
+
+// ==========================================
+// DISPUTE MANAGEMENT SCHEMA
+// ==========================================
+
+model Dispute {
+  id                    String   @id @default(cuid())
+  disputeNumber         String   @unique @default(cuid())
+  
+  // Order
+  orderId               String   @unique
+  order                 Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  
+  // Parties
+  initiatorId           String
+  initiator             User     @relation("DisputeInitiator", fields: [initiatorId], references: [id], onDelete: Cascade)
+  responderId           String
+  responder             User     @relation("DisputeResponder", fields: [responderId], references: [id], onDelete: Cascade)
+  
+  // Dispute Details
+  reason                String   // Account not transferred, account compromised, etc.
+  description           String
+  status                DisputeStatus @default(OPENED)
+  resolution            DisputeResolution?
+  
+  // Evidence
+  initiatorEvidence     Json?    // Array of evidence documents/messages
+  responderEvidence     Json?
+  
+  // Moderation
+  assignedToId          String?
+  moderationNotes       String?
+  
+  // Resolution
+  resolutionAmount      Decimal? @db.Decimal(18, 2)
+  resolutionDetails     String?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  resolvedAt            DateTime?
+  escalatedAt           DateTime?
+  
+  @@index([initiatorId])
+  @@index([responderId])
+  @@index([status])
+}
+
+// ==========================================
+// VERIFICATION & KYC SCHEMA
+// ==========================================
+
+model Verification {
+  id                    String   @id @default(cuid())
+  userId                String
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Verification Type
+  method                VerificationMethod
+  status                VerificationStatus @default(PENDING)
+  
+  // Verification Data
+  documentType          String?  // passport, national_id, etc.
+  documentNumber        String?
+  documentUrl           String?  // URL to stored document in vault reference
+  expiryDate            DateTime?
+  
+  // Verification Result
+  verifiedAt            DateTime?
+  verificationNotes     String?
+  reviewedBy            String?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  expiresAt             DateTime?  // Verification expiry
+  
+  @@index([userId])
+  @@index([status])
+  @@index([method])
+}
+
+model KycDocument {
+  id                    String   @id @default(cuid())
+  userId                String
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Document Info
+  documentType          String   // passport, id_card, selfie, address_proof
+  mimeType              String
+  fileName              String
+  fileSize              Int
+  
+  // Storage Reference (Actual file in OVH Object Storage)
+  storageUrl            String   // OVH Object Storage URL
+  storageHash           String   // SHA-256 hash for integrity
+  
+  // Status
+  status                VerificationStatus @default(PENDING)
+  rejectionReason       String?
+  
+  // Metadata
+  uploadedAt            DateTime  @default(now())
+  expiresAt             DateTime?
+  deletedAt             DateTime?
+  
+  @@index([userId])
+  @@index([documentType])
+}
+
+// ==========================================
+// ADMIN & MODERATION SCHEMA
+// ==========================================
+
+model AdminPermission {
+  id                    String   @id @default(cuid())
+  name                  String   @unique
+  description           String
+  category              String   // users, listings, payments, disputes, etc.
+  
+  createdAt             DateTime  @default(now())
+}
+
+model AdminRolePermission {
+  id                    String   @id @default(cuid())
+  role                  UserRole
+  permissionId          String
+  permission            AdminPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  
+  createdAt             DateTime  @default(now())
+  
+  @@unique([role, permissionId])
+}
+
+model AuditLog {
+  id                    String   @id @default(cuid())
+  userId                String
+  user                  User     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  // Action Details
+  action                String   // approve_listing, reject_payment, close_dispute, etc.
+  resourceType          String   // Listing, Payment, Dispute, User, etc.
+  resourceId            String
+  
+  // Changes
+  oldValues             Json?
+  newValues             Json?
+  
+  // IP & Session
+  ipAddress             String?
+  userAgent             String?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  
+  @@index([userId])
+  @@index([action])
+  @@index([resourceType])
+}
+
+model ModerationReport {
+  id                    String   @id @default(cuid())
+  reporterUserId        String
+  reportType            String   // suspicious_listing, fraud, abuse, etc.
+  
+  // Content
+  listingId             String?
+  userId                String?
+  description           String
+  evidence              Json?
+  
+  // Status
+  status                String   @default("PENDING") // PENDING, INVESTIGATING, RESOLVED, DISMISSED
+  assignedToId          String?
+  moderationNotes       String?
+  action                String?  // suspend_user, delist_listing, etc.
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  resolvedAt            DateTime?
+  
+  @@index([reporterUserId])
+  @@index([status])
+}

@@ -1,0 +1,485 @@
+// ==========================================
+// VENDO MVP - Vault Database Prisma Schema
+// Encrypted PII Storage (Separate Database)
+// AES-256 Encryption for all sensitive data
+// ==========================================
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_VAULT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/vault"
+}
+
+// ==========================================
+// VAULT ENCRYPTION ENUMS
+// ==========================================
+
+enum EncryptionAlgorithm {
+  AES_256_GCM
+  CHACHA20_POLY1305
+}
+
+enum PiiDataType {
+  FULL_NAME
+  EMAIL_ADDRESS
+  PHONE_NUMBER
+  IDENTITY_NUMBER
+  PASSPORT_NUMBER
+  BANK_ACCOUNT
+  CARD_DETAILS
+  SECURITY_QUESTION
+  BIOMETRIC_DATA
+}
+
+// ==========================================
+// VAULT CORE TABLES
+// ==========================================
+
+model VaultKey {
+  id                    String   @id @default(cuid())
+  keyId                 String   @unique // External key ID from OVH KMS
+  
+  // Key Metadata
+  algorithm             EncryptionAlgorithm @default(AES_256_GCM)
+  keyVersion            Int      @default(1)
+  isActive              Boolean  @default(true)
+  
+  // Key Rotation
+  rotatedFrom           String?  // Previous key ID
+  rotationReason        String?
+  rotatedAt             DateTime?
+  
+  // Access Control
+  awsKmsArn             String?  // AWS KMS ARN if using AWS
+  ovhKmsId              String?  // OVH KMS ID
+  
+  // Audit
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@index([isActive])
+}
+
+model VaultEncryptedData {
+  id                    String   @id @default(cuid())
+  
+  // Reference to marketplace user (no FK - security isolation)
+  userId                String   @index
+  
+  // Encryption Info
+  keyVersion            String
+  algorithm             EncryptionAlgorithm
+  
+  // Encrypted Data
+  dataType              PiiDataType
+  encryptedValue        String   // AES-256 encrypted value (Base64 encoded)
+  encryptedNonce        String   // IV/Nonce for decryption (Base64 encoded)
+  encryptedTag          String   // Authentication tag (Base64 encoded)
+  
+  // Data Hash (for verification without decryption)
+  valueHash             String   @unique // SHA-256 hash for uniqueness checking
+  
+  // Access Control
+  canBeViewed           Boolean  @default(false)
+  canBeExported         Boolean  @default(false)
+  lastAccessedAt        DateTime?
+  lastAccessedBy        String?  // Admin user ID
+  
+  // Compliance
+  requiresConsentForm   Boolean  @default(true)
+  consentGiven          Boolean  @default(false)
+  consentGivenAt        DateTime?
+  
+  // Retention Policy
+  retentionDays         Int      @default(2555) // Default: 7 years
+  scheduleForDeletionAt DateTime?
+  deletedAt             DateTime?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@index([userId])
+  @@index([dataType])
+  @@index([createdAt])
+}
+
+// ==========================================
+// PERSONAL INFORMATION VAULT
+// ==========================================
+
+model VaultUserProfile {
+  id                    String   @id @default(cuid())
+  userId                String   @unique @index
+  
+  // Full Name (Encrypted via VaultEncryptedData)
+  firstNameEncrypted    String
+  lastNameEncrypted     String
+  
+  // Contact (Encrypted)
+  emailEncrypted        String   @unique // Hash kept for lookup
+  emailHash             String   @unique // SHA-256(email) for matching
+  phoneNumberEncrypted  String   @unique
+  phoneNumberHash       String   @unique
+  
+  // Address (Encrypted)
+  streetAddressEncrypted    String?
+  cityEncrypted             String?
+  postalCodeEncrypted       String?
+  countryEncrypted          String?
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@index([emailHash])
+  @@index([phoneNumberHash])
+}
+
+// ==========================================
+// KYC & IDENTITY VERIFICATION VAULT
+// ==========================================
+
+model VaultKycData {
+  id                    String   @id @default(cuid())
+  userId                String   @unique @index
+  
+  // Government ID (Encrypted)
+  idTypeEncrypted       String   // passport, national_id, driver_license
+  idNumberEncrypted     String   @unique
+  idNumberHash          String   @unique
+  issuingCountryEncrypted String?
+  issuingAuthorityEncrypted String?
+  issueDateEncrypted    DateTime?
+  expiryDateEncrypted   DateTime?
+  
+  // Passport (if applicable)
+  passportNumberEncrypted  String? @unique
+  passportNumberHash       String? @unique
+  passportIssuingCountryEncrypted String?
+  passportExpiryEncrypted DateTime?
+  
+  // Additional IDs
+  taxIdEncrypted        String?  // For businesses
+  businessRegistrationEncrypted String?
+  
+  // Verification Details
+  verificationStatus    String   @default("PENDING") // PENDING, VERIFIED, REJECTED, EXPIRED
+  verificationMethod    String?  // DOCUMENT, BIOMETRIC, MANUAL
+  verificationProofUrl  String?  // URL to verification evidence
+  verifiedAt            DateTime?
+  verificationExpiry    DateTime?
+  
+  // Risk Assessment
+  riskScore             Int?     // 0-100
+  amlStatus             String?  // CLEAR, PENDING, FLAGGED
+  amlCheckDate          DateTime?
+  
+  // Audit Trail
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@index([userId])
+  @@index([verificationStatus])
+  @@index([amlStatus])
+}
+
+// ==========================================
+// BANK & PAYMENT METHOD VAULT
+// ==========================================
+
+model VaultBankAccount {
+  id                    String   @id @default(cuid())
+  userId                String   @index
+  
+  // Bank Details (Encrypted)
+  bankNameEncrypted     String
+  accountHolderEncrypted String
+  accountNumberEncrypted String   @unique
+  accountNumberHash     String   @unique // For matching
+  routingNumberEncrypted String?  // For international
+  ibanEncrypted         String?  @unique
+  ibanHash              String?  @unique
+  swiftCodeEncrypted    String?
+  
+  // Account Type
+  accountType           String   // checking, savings, business
+  currency              String   @default("TND")
+  
+  // Status
+  isVerified            Boolean  @default(false)
+  verificationMethod    String?  // MICRO_DEPOSIT, DOCUMENT_UPLOAD
+  verificationProof     String?  // Reference to document
+  verifiedAt            DateTime?
+  
+  // Primary Account
+  isPrimary             Boolean  @default(false)
+  isActive              Boolean  @default(true)
+  
+  // Audit
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  deletedAt             DateTime?
+  
+  @@index([userId])
+  @@index([isVerified])
+  @@index([isPrimary])
+}
+
+model VaultCardDetails {
+  id                    String   @id @default(cuid())
+  userId                String   @index
+  
+  // Card Details (Encrypted, PCI-DSS compliant)
+  cardholderNameEncrypted String
+  cardNumberEncrypted   String   @unique // Full encrypted number
+  cardNumberLast4       String   // Last 4 digits for display
+  cardNumberHash        String   @unique // For matching
+  expiryMonthEncrypted  String
+  expiryYearEncrypted   String
+  cvvEncrypted          String   // Encrypted CVV
+  
+  // Card Type
+  cardNetwork           String   // Visa, MasterCard, Amex
+  cardType              String   // credit, debit, prepaid
+  bankNameEncrypted     String?
+  
+  // 3D Secure
+  threeDSecureEnabled   Boolean  @default(false)
+  threeDSecureVersion   String?  // 1.0, 2.0, 2.1
+  
+  // Token (from payment gateway)
+  clictopayToken        String?  @unique // Clictopay tokenized card
+  tokenExpiresAt        DateTime?
+  
+  // Status
+  isVerified            Boolean  @default(false)
+  verifiedAt            DateTime?
+  isPrimary             Boolean  @default(false)
+  isActive              Boolean  @default(true)
+  
+  // Fraud Detection
+  riskScore             Int?     // 0-100
+  lastUsedAt            DateTime?
+  
+  // Audit
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  deletedAt             DateTime?
+  
+  @@index([userId])
+  @@index([cardNumberHash])
+  @@index([isVerified])
+}
+
+// ==========================================
+// FLOUCI WALLET VAULT
+// ==========================================
+
+model VaultFlouciWallet {
+  id                    String   @id @default(cuid())
+  userId                String   @unique @index
+  
+  // Flouci Account (Encrypted)
+  flouciPhoneEncrypted  String   @unique
+  flouciPhoneHash       String   @unique
+  flouciUsernameEncrypted String?
+  flouciUserIdEncrypted String?
+  flouciUserIdHash      String?  @unique
+  
+  // Wallet Status
+  isLinked              Boolean  @default(false)
+  isVerified            Boolean  @default(false)
+  linkedAt              DateTime?
+  verifiedAt            DateTime?
+  
+  // Last Sync
+  lastSyncedAt          DateTime?
+  syncStatus            String   @default("PENDING") // PENDING, SUCCESS, FAILED
+  
+  // API Tokens (Encrypted - expires regularly)
+  accessTokenEncrypted  String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenEncrypted String?
+  
+  // Audit
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@index([userId])
+  @@index([isLinked])
+}
+
+// ==========================================
+// SECURITY & AUTHENTICATION VAULT
+// ==========================================
+
+model VaultSecurityQuestion {
+  id                    String   @id @default(cuid())
+  userId                String   @index
+  
+  // Question & Answer (Encrypted)
+  questionEncrypted     String
+  answerEncrypted       String
+  answerHash            String   // SHA-256 for verification
+  
+  // Status
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@index([userId])
+}
+
+model VaultBiometricData {
+  id                    String   @id @default(cuid())
+  userId                String   @index
+  
+  // Biometric Type
+  biometricType         String   // fingerprint, face_recognition, iris_scan
+  biometricTemplate     String   // Encrypted biometric template
+  templateHash          String   @unique
+  
+  // Enrollment
+  enrolledAt            DateTime
+  enrolledDevice        String?
+  
+  // Verification
+  isVerified            Boolean  @default(false)
+  verificationAttempts  Int      @default(0)
+  lastVerifiedAt        DateTime?
+  
+  // Compliance
+  consentGiven          Boolean  @default(false)
+  consentExpiresAt      DateTime?
+  
+  // Retention
+  retentionUntil        DateTime?
+  deletedAt             DateTime?
+  
+  @@index([userId])
+  @@index([biometricType])
+}
+
+// ==========================================
+// VAULT ACCESS & AUDIT
+// ==========================================
+
+model VaultAccessLog {
+  id                    String   @id @default(cuid())
+  
+  // Access Details
+  userId                String   @index // User whose data was accessed
+  accessedBy            String?  // Admin/System user who accessed
+  accessType            String   // VIEW, EXPORT, DECRYPT, DELETE
+  
+  // Resource
+  dataType              PiiDataType?
+  encryptedDataId       String?
+  
+  // Request Details
+  reason                String?  // Compliance review, dispute investigation, etc.
+  ipAddress             String?
+  userAgent             String?
+  
+  // Result
+  accessGranted         Boolean  @default(false)
+  accessDeniedReason    String?
+  
+  // Compliance
+  createdAt             DateTime  @default(now())
+  
+  @@index([userId])
+  @@index([accessedBy])
+  @@index([createdAt])
+}
+
+model VaultDeletionLog {
+  id                    String   @id @default(cuid())
+  
+  // Deletion Details
+  userId                String   @index
+  dataType              PiiDataType
+  reason                String   // USER_REQUEST, RETENTION_POLICY, LEGAL
+  
+  // Request
+  requestedBy           String?  // Admin user or SYSTEM
+  requestedAt           DateTime
+  deletedAt             DateTime
+  
+  // Verification
+  deletionVerified      Boolean  @default(false)
+  deletionVerificationHash String? // Hash of deleted data for verification
+  
+  // Audit
+  createdAt             DateTime  @default(now())
+  
+  @@index([userId])
+  @@index([reason])
+}
+
+model VaultEncryptionKeyRotation {
+  id                    String   @id @default(cuid())
+  
+  // Old & New Keys
+  oldKeyId              String
+  newKeyId              String
+  
+  // Rotation Status
+  status                String   @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED, FAILED
+  progress              Int      @default(0) // Percentage
+  
+  // Details
+  reason                String   // SCHEDULED, SECURITY_INCIDENT, COMPLIANCE
+  rotationStartedAt     DateTime
+  rotationCompletedAt   DateTime?
+  
+  // Error Handling
+  failureReason         String?
+  failureCount          Int      @default(0)
+  
+  // Metadata
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  @@index([status])
+}
+
+// ==========================================
+// GDPR COMPLIANCE & DATA RIGHTS
+// ==========================================
+
+model VaultDataRightsRequest {
+  id                    String   @id @default(cuid())
+  userId                String   @index
+  
+  // Request Type
+  requestType           String   // EXPORT, DELETE, RECTIFY, RESTRICT, OBJECT
+  status                String   @default("PENDING") // PENDING, APPROVED, DENIED, COMPLETED
+  
+  // Request Details
+  reason                String?
+  requestedAt           DateTime
+  deadline              DateTime
+  
+  // Processing
+  approvedBy            String?
+  approvedAt            DateTime?
+  approvalReason        String?
+  deniedReason          String?
+  
+  // Completion
+  completedAt           DateTime?
+  completionDetails     String?
+  
+  // Export Data
+  exportUrl             String?  // Temporary signed URL for data export
+  exportExpiresAt       DateTime?
+  
+  @@index([userId])
+  @@index([status])
+  @@index([requestType])
+}

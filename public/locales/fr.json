@@ -1,0 +1,307 @@
+{
+  "common": {
+    "language": "Langue",
+    "english": "English",
+    "french": "Français",
+    "arabic": "العربية",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "marketplace": "Marché",
+    "myListings": "Mes Annonces",
+    "logout": "Déconnexion",
+    "login": "Connexion",
+    "signup": "S'inscrire"
+  },
+  "home": {
+    "title": "Bienvenue sur Vendo",
+    "subtitle": "Le Marché Tunisien des Actifs Numériques",
+    "tagline": "Achetez et vendez des actifs numériques en toute sécurité",
+    "hero": {
+      "title": "Marché d'Actifs Numériques Sécurisé",
+      "subtitle": "Achetez et vendez des comptes de médias sociaux, des chaînes YouTube et des actifs numériques en toute confiance",
+      "cta": "Commencer",
+      "learnMore": "En Savoir Plus"
+    },
+    "features": {
+      "title": "Pourquoi Choisir Vendo?",
+      "subtitle": "Découvrez la marché d'actifs numériques le plus sécurisé de Tunisie",
+      "security": "Sécurité de Niveau Militaire",
+      "securityDesc": "Chiffrement AES-256 pour toutes les données sensibles",
+      "fastTrade": "Trading Rapide",
+      "fastTradeDesc": "Achetez et vendez instantanément sur notre plateforme rationalisée",
+      "community": "Communauté de Confiance",
+      "communityDesc": "Vendeurs vérifiés et transactions sécurisées",
+      "analytics": "Analyses Transparentes",
+      "analyticsDesc": "Données de performance en temps réel",
+      "privacy": "Votre Confidentialité Compte",
+      "privacyDesc": "Conforme INPDP et RGPD",
+      "verification": "Vendeurs Vérifiés",
+      "verificationDesc": "Tous les comptes vérifiés et entièrement audités"
+    },
+    "security": {
+      "title": "La Sécurité à Chaque Étape",
+      "subtitle": "Vos données sont protégées par un chiffrement de niveau militaire",
+      "inpdp": "Certifié INPDP",
+      "inpdpDesc": "Entièrement conforme aux normes tunisiennes de protection des données",
+      "pciDss": "PCI-DSS Niveau 3",
+      "pciDssDesc": "Certification de sécurité des cartes de paiement aux normes de l'industrie",
+      "aes256": "Chiffrement AES-256",
+      "aes256Desc": "Chiffrement de niveau militaire pour toutes les données sensibles",
+      "gdpr": "Prêt pour le RGPD",
+      "gdprDesc": "Conformité totale avec les réglementations européennes sur la protection des données"
+    },
+    "cta": {
+      "title": "Prêt à Commencer?",
+      "subtitle": "Rejoignez des milliers d'utilisateurs achetant et vendant des actifs numériques en toute sécurité",
+      "button": "Créer Votre Compte"
+    },
+    "footer": {
+      "copyright": "Droits d'Auteur",
+      "product": "Produit",
+      "company": "Entreprise",
+      "legal": "Mentions Légales",
+      "social": "Réseaux Sociaux"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Bienvenue",
+      "subtitle": "Connectez-vous à votre compte Vendo",
+      "email": "Adresse E-mail",
+      "emailPlaceholder": "nom@exemple.com",
+      "password": "Mot de Passe",
+      "passwordPlaceholder": "Entrez votre mot de passe",
+      "remember": "Se souvenir de moi",
+      "forgot": "Mot de passe oublié?",
+      "button": "Se Connecter",
+      "noAccount": "Pas encore de compte?",
+      "signup": "En créer un",
+      "error": "Email ou mot de passe invalide"
+    },
+    "signup": {
+      "title": "Créer Votre Compte",
+      "subtitle": "Rejoignez Vendo et commencez à trader",
+      "fullName": "Nom Complet",
+      "fullNamePlaceholder": "Votre nom complet",
+      "email": "Adresse E-mail",
+      "emailPlaceholder": "nom@exemple.com",
+      "phone": "Numéro de Téléphone",
+      "phonePlaceholder": "+216 XX XXX XXX",
+      "password": "Mot de Passe",
+      "passwordPlaceholder": "Créez un mot de passe fort",
+      "confirmPassword": "Confirmer le Mot de Passe",
+      "confirmPasswordPlaceholder": "Réentrez votre mot de passe",
+      "terms": "Je suis d'accord avec les",
+      "termsLink": "Conditions d'Utilisation",
+      "and": "et",
+      "privacyLink": "Politique de Confidentialité",
+      "button": "Créer un Compte",
+      "haveAccount": "Vous avez déjà un compte?",
+      "login": "Se connecter",
+      "passwordMismatch": "Les mots de passe ne correspondent pas",
+      "emailInvalid": "Veuillez entrer une adresse e-mail valide",
+      "passwordWeak": "Le mot de passe doit contenir au moins 8 caractères"
+    }
+  },
+  "marketplace": {
+    "title": "Marché",
+    "search": "Rechercher par titre ou niche...",
+    "filters": {
+      "platform": "Plateforme",
+      "type": "Type d'Annonce",
+      "allPlatforms": "Toutes les Plateformes",
+      "allTypes": "Tous les Types",
+      "fixedPrice": "Prix Fixe",
+      "auction": "Enchère"
+    },
+    "listings": "annonces trouvées",
+    "noListings": "Aucune annonce trouvée",
+    "stats": {
+      "followers": "Abonnés",
+      "monthlyViews": "Vues Mensuelles",
+      "monthlyEarnings": "Gains Mensuels Estimés",
+      "fixedPrice": "Prix Fixe",
+      "currentBid": "Enchère Actuelle",
+      "bids": "enchères"
+    },
+    "buttons": {
+      "viewDetails": "Voir les Détails",
+      "addToWishlist": "Ajouter aux Favoris",
+      "removeFromWishlist": "Retirer des Favoris"
+    }
+  },
+  "listing": {
+    "details": "Détails de l'Annonce",
+    "overview": "Aperçu",
+    "analytics": "Analyses",
+    "verification": "Vérification",
+    "accountMetrics": "Métriques du Compte",
+    "monthlyStats": "Statistiques Mensuelles",
+    "views": "Vues",
+    "avgViewsPerVideo": "Vues Moyennes par Vidéo",
+    "engagement": "Taux d'Engagement",
+    "avgLikes": "Likes Moyens par Vidéo",
+    "avgComments": "Commentaires Moyens par Vidéo",
+    "growth": "Métriques de Croissance",
+    "monthlyGrowth": "Taux de Croissance Mensuel",
+    "estimatedRevenue": "Revenu Mensuel Estimé",
+    "niche": "Niche",
+    "platform": "Plateforme",
+    "verified": "Vérifié",
+    "notVerified": "Non Vérifié",
+    "verificationDetails": "Détails de la Vérification",
+    "authorityCertified": "Certifié par l'Autorité",
+    "buyNow": "Acheter Maintenant",
+    "placeBid": "Placer une Enchère",
+    "auctionInfo": "Informations sur l'Enchère",
+    "auctionEnds": "L'Enchère se Termine",
+    "startingBid": "Enchère de Départ",
+    "highestBid": "Enchère la Plus Élevée",
+    "bidCount": "Nombre d'Enchères"
+  },
+  "create": {
+    "title": "Créer une Annonce",
+    "stepOne": {
+      "title": "Sélectionner la Plateforme",
+      "subtitle": "Quelle plateforme vendez-vous?",
+      "youtube": "Chaîne YouTube",
+      "youtubeDesc": "Chaîne monétisée avec abonnés",
+      "tiktok": "Compte TikTok",
+      "tiktokDesc": "Abonnés avec engagement",
+      "instagram": "Compte Instagram",
+      "instagramDesc": "Abonnés dans votre niche",
+      "meta": "Compte Commercial Meta",
+      "metaDesc": "Facebook et Instagram combinés"
+    },
+    "stepTwo": {
+      "title": "Détails du Compte",
+      "subtitle": "Parlez-nous du compte",
+      "accountName": "Nom/Titre du Compte",
+      "description": "Description",
+      "niche": "Niche",
+      "language": "Langue Principale"
+    },
+    "stepThree": {
+      "title": "Métriques du Compte",
+      "subtitle": "Fournissez les statistiques du compte",
+      "subscribers": "Nombre d'Abonnés/Followers",
+      "monthlyViews": "Vues Mensuelles",
+      "monthlyEarnings": "Gains Mensuels Estimés",
+      "engagement": "Taux d'Engagement (%)"
+    },
+    "stepFour": {
+      "title": "Prix et Type de Vente",
+      "subtitle": "Définissez comment vous voulez vendre",
+      "saleType": "Type de Vente",
+      "fixedPrice": "Prix Fixe",
+      "fixedPriceDesc": "Définissez un prix fixe pour un achat immédiat",
+      "auction": "Enchère",
+      "auctionDesc": "Laissez les acheteurs enchérir sur votre compte",
+      "askingPrice": "Prix Demandé (DT)",
+      "startingBid": "Enchère de Départ (DT)",
+      "reservePrice": "Prix de Réserve (DT)",
+      "minimumBidIncrement": "Enchère Minimale (DT)",
+      "auctionDuration": "Durée de l'Enchère (jours)",
+      "verification": "Méthodes de Vérification",
+      "bioCode": "Vérification par Code Bio",
+      "bioCodeDesc": "Les acheteurs vérifient via le code bio Instagram/TikTok"
+    },
+    "button": "Créer l'Annonce",
+    "success": "Annonce créée avec succès!",
+    "errors": {
+      "selectPlatform": "Veuillez sélectionner une plateforme",
+      "fillName": "Veuillez entrer un nom de compte",
+      "fillNiche": "Veuillez sélectionner une niche",
+      "fillSubscribers": "Veuillez entrer le nombre d'abonnés",
+      "fillViews": "Veuillez entrer les vues mensuelles",
+      "fillEarnings": "Veuillez entrer les gains mensuels",
+      "fillPrice": "Veuillez entrer un prix valide",
+      "selectSaleType": "Veuillez sélectionner un type de vente",
+      "invalidPrice": "Le prix doit être supérieur à 0",
+      "invalidStartingBid": "L'enchère de départ doit être supérieure à 0",
+      "invalidMinBid": "L'enchère minimale doit être d'au moins 1 DT"
+    }
+  },
+  "myListings": {
+    "title": "Mes Annonces",
+    "active": "Actif",
+    "pending": "En Attente d'Approbation",
+    "sold": "Vendu",
+    "stats": {
+      "activeListings": "Annonces Actives",
+      "views": "Vues",
+      "inquiries": "Demandes",
+      "purchases": "Achats"
+    },
+    "table": {
+      "account": "Compte",
+      "platform": "Plateforme",
+      "price": "Prix",
+      "status": "Statut",
+      "actions": "Actions",
+      "views": "Vues",
+      "type": "Type"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "view": "Voir"
+    },
+    "empty": "Aucune annonce pour le moment. Créez votre première annonce!",
+    "purchases": {
+      "title": "Mes Achats",
+      "account": "Compte",
+      "seller": "Vendeur",
+      "price": "Prix",
+      "status": "Statut",
+      "date": "Date d'Achat",
+      "empty": "Aucun achat pour le moment"
+    }
+  },
+  "checkout": {
+    "title": "Paiement",
+    "orderSummary": "Résumé de la Commande",
+    "account": "Compte",
+    "platform": "Plateforme",
+    "type": "Type",
+    "price": "Prix",
+    "total": "Total",
+    "paymentMethod": "Méthode de Paiement",
+    "selectMethod": "Sélectionnez une méthode de paiement",
+    "clictopay": "Clictopay",
+    "clictopayDesc": "Visa/MasterCard",
+    "flouci": "Flouci",
+    "flouciDesc": "Portefeuille Mobile",
+    "manual": "Paiement Manuel",
+    "manualDesc": "Virement Bancaire / USSD",
+    "cardNumber": "Numéro de Carte",
+    "cardExpiry": "MM/AA",
+    "cardCVC": "CVC",
+    "cardHolder": "Titulaire de la Carte",
+    "phoneNumber": "Numéro de Téléphone",
+    "ussdCode": "Code USSD",
+    "bankName": "Nom de la Banque",
+    "accountNumber": "Numéro de Compte",
+    "terms": "J'accepte les Conditions d'Utilisation et comprends les risques liés aux transactions d'actifs numériques",
+    "button": "Finaliser l'Achat",
+    "placeBid": "Placer une Enchère",
+    "bidAmount": "Montant de Votre Enchère",
+    "minimumBid": "Enchère Minimale",
+    "auctionEnds": "L'Enchère se Termine",
+    "currentBid": "Enchère Actuelle",
+    "confirmBid": "Confirmez Votre Enchère",
+    "success": "Paiement traité avec succès!",
+    "orderId": "Numéro de Commande",
+    "errors": {
+      "selectPayment": "Veuillez sélectionner une méthode de paiement",
+      "fillAllFields": "Veuillez remplir tous les champs obligatoires",
+      "invalidCard": "Veuillez entrer un numéro de carte valide",
+      "agreeTerms": "Veuillez accepter les conditions générales",
+      "bidTooLow": "Votre enchère doit être supérieure à l'enchère actuelle"
+    }
+  }
+}
